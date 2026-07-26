@@ -4,6 +4,8 @@ Abhängigkeitsfreie, server-seitige SVG-Diagramme ohne JavaScript. Das Rendering
 erzeugt reines Inline-SVG, das sich in HTML einbetten und (mangels JS) auch in
 E-Mails oder statisch gecachten Seiten anzeigen lässt.
 
+Ursprünglich für mein Blog gemacht und auch dort zu sehen: [kniebes.com/statistik.html](https://kniebes.com/statistik.html) 
+
 ## Installation
 
 Das Package liegt nicht auf Packagist. Das VCS-Repo muss daher zuerst in der
