@@ -82,7 +82,7 @@
 
 /* Heatmap Jahr x Monat: Fuellfarbe (hellgrau..dunkelgrau) kommt inline aus dem Renderer. */
 .statistics-chart .heatmap-head,
-.statistics-chart .heatmap-year,
+.statistics-chart .heatmap-row-label,
 .statistics-chart .heatmap-legend {
     fill: var(--marker-color);
     font-size: 10px;

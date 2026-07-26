@@ -69,19 +69,24 @@ new Parameter(
 );
 ```
 
-Die Heatmap erwartet Zeilen je Jahr mit den zwölf Monatswerten. Kopf-Initialen und
-Monatsnamen (für die Tooltips) sind überschreibbar, standardmäßig deutsch:
+Die Heatmap ist ein generisches Raster aus Zeilen (`HeatmapRow`: eine Beschriftung
+plus Zellwerte in Spaltenreihenfolge) und Spalten. Spaltenköpfe (kurz) und
+Spaltennamen (Tooltip) sind überschreibbar, standardmäßig deutsche Monate. `maxValue`
+ist optional und wird sonst aus den Zeilen abgeleitet:
 
 ```php
-$heatmap = [
-    'maxValue' => 168,
-    'rows' => [
-        ['year' => 2024, 'months' => [1 => 12, 2 => 8, /* … */ 12 => 20]],
-    ],
+use Kniebes\IoCharts\Model\HeatmapRow;
+
+$rows = [
+    new HeatmapRow(label: '2024', cells: [12, 8, /* … */ 20]),
+    new HeatmapRow(label: '2023', cells: [ 9, 5, /* … */ 14]),
 ];
 
-echo (new HeatmapChart())->renderChart(new HeatmapParameter(heatmap: $heatmap));
+echo (new HeatmapChart())->renderChart(new HeatmapParameter(rows: $rows));
 ```
+
+Andere Raster (nicht Jahr × Monat) ergeben sich durch eigene `columnHeads` /
+`columnLabels` und passend viele Zellen je Zeile.
 
 ## Styling
 

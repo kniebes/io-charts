@@ -17,6 +17,7 @@ use Kniebes\IoCharts\Chart\HeatmapChart;
 use Kniebes\IoCharts\Chart\HorizontalChart;
 use Kniebes\IoCharts\Chart\VerticalChart;
 use Kniebes\IoCharts\Model\HeatmapParameter;
+use Kniebes\IoCharts\Model\HeatmapRow;
 use Kniebes\IoCharts\Model\Parameter;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -80,47 +81,37 @@ $postsPerWeekday = [
 
 /*
  * -----------------------------------------------------------------------------
- * Datenstruktur 2: Heatmap-Raster (Jahr x Monat) fuer HeatmapParameter
+ * Datenstruktur 2: Heatmap-Raster fuer HeatmapParameter
  * -----------------------------------------------------------------------------
  *
- *   array{
- *       maxValue: int,
- *       rows: list<array{year: int, months: array<int, int>}>
- *   }
+ * Die Heatmap ist ein generisches Raster aus Zeilen und Spalten:
  *
- *   - maxValue: der hoechste einzelne Monatswert ueber alle Zellen. Er steuert die
- *     Graustufen-Skala: eine Zelle mit maxValue ist am dunkelsten, 0 bleibt weiss.
- *     Bei leerer Datenlage ist maxValue = 0 und rows = [].
+ *   - rows: list<HeatmapRow>. Jede Zeile ist ein Value Object mit
+ *       - label: die Zeilen-Beschriftung (String), hier das Jahr.
+ *       - cells: list<int>, die Zellwerte in SPALTENREIHENFOLGE (0-basiert),
+ *                ausgerichtet an columnHeads/columnLabels. Fehlende Werte sind
+ *                explizit 0, nicht ausgelassen.
+ *     Die Reihenfolge der Zeilen bestimmt die Anzeige von oben nach unten; hier
+ *     das neueste Jahr zuerst.
  *
- *   - rows: eine Zeile pro Jahr. Der StatisticsLoader liefert sie ABSTEIGEND, also
- *     das neueste Jahr oben. Jahre ohne einen einzigen Post zwischen erstem und
- *     letztem Jahr bleiben als Nullzeile erhalten (keine Luecken in der Achse).
+ *   - columnHeads / columnLabels: kurze Spaltenkoepfe bzw. volle Namen (Tooltip),
+ *     spaltenweise indiziert. Beide sind am HeatmapParameter ueberschreibbar,
+ *     standardmaessig deutsche Monate (J F M A M J J A S O N D bzw. Januar..Dezember).
  *
- *     Pro Zeile:
- *       - year: das Jahr als Integer (dient als Zeilenbeschriftung).
- *       - months: assoziatives Array, IMMER mit allen zwoelf Schluesseln 1..12.
- *         Fehlende Monate sind explizit 0, nicht ausgelassen. Schluessel 1 = Januar.
- *
- * Monats-Initialen (Kopfzeile) und volle Monatsnamen (Tooltip) sind am
- * HeatmapParameter ueberschreibbar, standardmaessig deutsch (J F M A M J J A S O N D
- * bzw. Januar..Dezember).
+ *   - maxValue: optional. Steuert die Graustufen-Skala (Zelle = maxValue am
+ *     dunkelsten, 0 bleibt weiss). Wird aus den Zeilen abgeleitet, wenn nicht gesetzt.
  */
 
 $heatmapRows = [];
-$maxValue = 0;
 // Beispielhaft 2022..2024, neuestes Jahr zuerst.
 foreach ([2024, 2023, 2022] as $year) {
-    $months = [];
+    $cells = [];
     for ($month = 1; $month <= 12; $month++) {
         // Irgendein plausibles Muster; in echt kommen die Zahlen aus der Datenbank.
-        $count = (int) round(6 + 8 * sin($month / 2) + ($year - 2022) * 2);
-        $count = max(0, $count);
-        $months[$month] = $count;
-        $maxValue = max($maxValue, $count);
+        $cells[] = max(0, (int) round(6 + 8 * sin($month / 2) + ($year - 2022) * 2));
     }
-    $heatmapRows[] = ['year' => $year, 'months' => $months];
+    $heatmapRows[] = new HeatmapRow(label: (string) $year, cells: $cells);
 }
-$postsHeatmap = ['maxValue' => $maxValue, 'rows' => $heatmapRows];
 
 /*
  * -----------------------------------------------------------------------------
@@ -138,7 +129,7 @@ $charts = [
     'Posts je Kategorie' => (new VerticalChart())->renderChart(new Parameter(items: $postsPerCategory)),
     'Posts je Stunde'    => (new HorizontalChart())->renderChart(new Parameter(items: $postsPerHour)),
     'Posts je Wochentag' => (new HorizontalChart())->renderChart(new Parameter(items: $postsPerWeekday)),
-    'Posts je Monat'     => (new HeatmapChart())->renderChart(new HeatmapParameter(heatmap: $postsHeatmap)),
+    'Posts je Monat'     => (new HeatmapChart())->renderChart(new HeatmapParameter(rows: $heatmapRows)),
 ];
 
 ?>

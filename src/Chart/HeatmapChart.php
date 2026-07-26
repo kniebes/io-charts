@@ -15,11 +15,11 @@ class HeatmapChart extends AbstractChart
     {
         $parameter = $this->ensure($parameter, HeatmapParameter::class);
 
-        $heatmap = $parameter->getHeatmap();
-        $horizontalHeads = $parameter->getHorizontalHeads();
-        $horizontalHeadNames = $parameter->getHorizontalHeadNames();
+        $rows = $parameter->getRows();
+        $columnHeads = $parameter->getColumnHeads();
+        $columnLabels = $parameter->getColumnLabels();
 
-        if ($heatmap['rows'] === []) {
+        if ($rows === []) {
             return '<p class="statistics-chart-empty">Keine Daten vorhanden.</p>';
         }
 
@@ -30,40 +30,40 @@ class HeatmapChart extends AbstractChart
         $gridLeft = $parameter->getGridLeft();
         $gridTop = $parameter->getGridTop();
 
-        $maxValue = max(1, $heatmap['maxValue']);
-        $viewBoxWidth = $gridLeft + 12 * $pitchX;
-        $gridBottom = $gridTop + count($heatmap['rows']) * $pitchY;
+        $maxValue = max(1, $parameter->getMaxValue());
+        $columnCount = count($columnHeads);
+        $viewBoxWidth = $gridLeft + $columnCount * $pitchX;
+        $gridBottom = $gridTop + count($rows) * $pitchY;
 
         $elements = [];
 
-        // Monats-Kopfzeile
-        foreach ($horizontalHeads as $column => $initial) {
+        // Spalten-Kopfzeile
+        foreach ($columnHeads as $column => $head) {
             $elements[] = sprintf(
                 '<text class="heatmap-head" x="%s" y="%s" text-anchor="middle">%s</text>',
-                $gridLeft + $column * $pitchX + $cellWidth / 2, $gridTop - 6, $initial
+                $gridLeft + $column * $pitchX + $cellWidth / 2, $gridTop - 6, $this->escape($head)
             );
         }
 
-        foreach ($heatmap['rows'] as $rowIndex => $row) {
+        foreach ($rows as $rowIndex => $row) {
             $rowY = $gridTop + $rowIndex * $pitchY;
 
             $elements[] = sprintf(
-                '<text class="heatmap-year" x="%s" y="%s" text-anchor="end" dominant-baseline="middle">%d</text>',
-                $gridLeft - 8, $this->round($rowY + $cellHeight / 2), $row['year']
+                '<text class="heatmap-row-label" x="%s" y="%s" text-anchor="end" dominant-baseline="middle">%s</text>',
+                $gridLeft - 8, $this->round($rowY + $cellHeight / 2), $this->escape($row->getLabel())
             );
 
-            for ($month = 1; $month <= 12; $month++) {
-                $value = (int) $row['months'][$month];
-                $cellX = $gridLeft + ($month - 1) * $pitchX;
+            foreach ($row->getCells() as $column => $value) {
+                $cellX = $gridLeft + $column * $pitchX;
 
-                // Weiss (kein Post) bzw. helles Grau (wenige) bis dunkles Grau (Maximum), ohne Rahmen.
+                // Weiss (kein Wert) bzw. helles Grau (wenige) bis dunkles Grau (Maximum), ohne Rahmen.
                 if ($value === 0) {
                     $grey = 255;
                 } else {
                     $grey = (int) round(210 - ($value / $maxValue) * (210 - 45));
                 }
                 $title = $value > 0
-                    ? sprintf('<title>%s %d: %s</title>', $horizontalHeadNames[$month], $row['year'], $this->formatNumber($value))
+                    ? sprintf('<title>%s %s: %s</title>', $this->escape($columnLabels[$column]), $this->escape($row->getLabel()), $this->formatNumber($value))
                     : '';
 
                 $elements[] = sprintf(
