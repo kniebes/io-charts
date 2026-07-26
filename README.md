@@ -47,7 +47,7 @@ use Kniebes\IoCharts\Chart\HorizontalChart;
 use Kniebes\IoCharts\Chart\VerticalChart;
 use Kniebes\IoCharts\Chart\HeatmapChart;
 use Kniebes\IoCharts\Model\Parameter;
-use Kniebes\IoCharts\Model\HeatmapParameters;
+use Kniebes\IoCharts\Model\HeatmapParameter;
 
 $data = [
     ['label' => '2023', 'value' => 120],
@@ -80,7 +80,7 @@ $heatmap = [
     ],
 ];
 
-echo (new HeatmapChart())->renderChart(new HeatmapParameters(heatmap: $heatmap));
+echo (new HeatmapChart())->renderChart(new HeatmapParameter(heatmap: $heatmap));
 ```
 
 ## Styling

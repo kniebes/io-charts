@@ -3,17 +3,17 @@
 namespace Kniebes\IoCharts\Chart;
 
 use Kniebes\IoCharts\Chart\Abstract\AbstractChart;
-use Kniebes\IoCharts\Model\HeatmapParameters;
+use Kniebes\IoCharts\Model\HeatmapParameter;
 use Kniebes\IoCharts\Model\Interface\ParameterInterface;
 
 /**
- * @extends AbstractChart<HeatmapParameters>
+ * @extends AbstractChart<HeatmapParameter>
  */
 class HeatmapChart extends AbstractChart
 {
     public function renderChart(ParameterInterface $parameter): string
     {
-        $parameter = $this->ensure($parameter, HeatmapParameters::class);
+        $parameter = $this->ensure($parameter, HeatmapParameter::class);
 
         $heatmap = $parameter->getHeatmap();
         $horizontalHeads = $parameter->getHorizontalHeads();

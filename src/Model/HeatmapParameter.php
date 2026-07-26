@@ -10,7 +10,7 @@ use Kniebes\IoCharts\Model\Interface\ParameterInterface;
  *     maxValue: int
  * }
  */
-class HeatmapParameters implements ParameterInterface
+class HeatmapParameter implements ParameterInterface
 {
     /**
      * @param Heatmap $heatmap             Zeilen je Jahr mit Monatswerten sowie dem Maximalwert.

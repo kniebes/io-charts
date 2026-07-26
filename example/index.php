@@ -16,7 +16,7 @@
 use Kniebes\IoCharts\Chart\HeatmapChart;
 use Kniebes\IoCharts\Chart\HorizontalChart;
 use Kniebes\IoCharts\Chart\VerticalChart;
-use Kniebes\IoCharts\Model\HeatmapParameters;
+use Kniebes\IoCharts\Model\HeatmapParameter;
 use Kniebes\IoCharts\Model\Parameter;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -80,7 +80,7 @@ $postsPerWeekday = [
 
 /*
  * -----------------------------------------------------------------------------
- * Datenstruktur 2: Heatmap-Raster (Jahr x Monat) fuer HeatmapParameters
+ * Datenstruktur 2: Heatmap-Raster (Jahr x Monat) fuer HeatmapParameter
  * -----------------------------------------------------------------------------
  *
  *   array{
@@ -102,7 +102,7 @@ $postsPerWeekday = [
  *         Fehlende Monate sind explizit 0, nicht ausgelassen. Schluessel 1 = Januar.
  *
  * Monats-Initialen (Kopfzeile) und volle Monatsnamen (Tooltip) sind am
- * HeatmapParameters ueberschreibbar, standardmaessig deutsch (J F M A M J J A S O N D
+ * HeatmapParameter ueberschreibbar, standardmaessig deutsch (J F M A M J J A S O N D
  * bzw. Januar..Dezember).
  */
 
@@ -138,7 +138,7 @@ $charts = [
     'Posts je Kategorie' => (new VerticalChart())->renderChart(new Parameter(items: $postsPerCategory)),
     'Posts je Stunde'    => (new HorizontalChart())->renderChart(new Parameter(items: $postsPerHour)),
     'Posts je Wochentag' => (new HorizontalChart())->renderChart(new Parameter(items: $postsPerWeekday)),
-    'Posts je Monat'     => (new HeatmapChart())->renderChart(new HeatmapParameters(heatmap: $postsHeatmap)),
+    'Posts je Monat'     => (new HeatmapChart())->renderChart(new HeatmapParameter(heatmap: $postsHeatmap)),
 ];
 
 ?>
