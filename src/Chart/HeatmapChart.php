@@ -23,12 +23,12 @@ class HeatmapChart extends AbstractChart
             return '<p class="statistics-chart-empty">Keine Daten vorhanden.</p>';
         }
 
-        $cellWidth = 46;
-        $cellHeight = 18;
-        $pitchX = 50;
-        $pitchY = 21;
-        $gridLeft = 40;
-        $gridTop = 18;
+        $cellWidth = $parameter->getCellWidth();
+        $cellHeight = $parameter->getCellHeight();
+        $pitchX = $parameter->getPitchX();
+        $pitchY = $parameter->getPitchY();
+        $gridLeft = $parameter->getGridLeft();
+        $gridTop = $parameter->getGridTop();
 
         $maxValue = max(1, $heatmap['maxValue']);
         $viewBoxWidth = $gridLeft + 12 * $pitchX;
