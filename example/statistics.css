@@ -14,6 +14,7 @@
     --ruler-color: #e4e4e4;
     --marker-color: #8a8a8a;
     --text-color: #333333;
+    --pie-gap-color: #ffffff;
 
     margin: 2rem 0;
 }
@@ -24,6 +25,7 @@
         --ruler-color: #3a3a3a;
         --marker-color: #9a9a9a;
         --text-color: #e0e0e0;
+        --pie-gap-color: #1a1a1a;
     }
 
     /* Heatmap ist server-seitig als Graustufe (hell = wenige) gerendert. Auf dunklem
@@ -86,4 +88,21 @@
 .statistics-chart .heatmap-legend {
     fill: var(--marker-color);
     font-size: 10px;
+}
+
+/* Torte/Donut: Segmentfarben kommen inline aus den Slices, nur Trennlinie und Labels via CSS. */
+.statistics-chart .pie-slice {
+    stroke: var(--pie-gap-color, #fff);
+    stroke-width: 2;
+}
+
+.statistics-chart .pie-label {
+    fill: #fff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.statistics-chart .pie-legend {
+    fill: var(--text-color);
+    font-size: 11px;
 }

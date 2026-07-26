@@ -15,10 +15,13 @@
 
 use Kniebes\IoCharts\Chart\HeatmapChart;
 use Kniebes\IoCharts\Chart\HorizontalChart;
+use Kniebes\IoCharts\Chart\PieChart;
 use Kniebes\IoCharts\Chart\VerticalChart;
 use Kniebes\IoCharts\Model\HeatmapParameter;
 use Kniebes\IoCharts\Model\HeatmapRow;
 use Kniebes\IoCharts\Model\Parameter;
+use Kniebes\IoCharts\Model\PieParameter;
+use Kniebes\IoCharts\Model\PieSlice;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -115,6 +118,27 @@ foreach ([2024, 2023, 2022] as $year) {
 
 /*
  * -----------------------------------------------------------------------------
+ * Datenstruktur 3: Segmente fuer PieParameter (Torte/Donut)
+ * -----------------------------------------------------------------------------
+ *
+ *   list<PieSlice>, jedes Segment mit:
+ *     - label: Beschriftung (String).
+ *     - value: Wert (Integer); der Anteil ergibt sich aus value / Summe aller Werte.
+ *     - color: Fuellfarbe (beliebiger CSS-Farbwert). Anders als bei den Balken kommt
+ *              die Farbe pro Segment mit, da eine Torte je Kategorie eine eigene braucht.
+ *
+ * PieParameter ist standardmaessig ein Donut (innerRadiusRatio 0.6) mit Legende und
+ * Prozent-Labels; per innerRadiusRatio 0 wird daraus eine Vollkreis-Torte.
+ */
+
+$categorySlices = [
+    new PieSlice(label: 'Journal', value: 512, color: '#4c6ef5'),
+    new PieSlice(label: 'Photoblog', value: 208, color: '#12b886'),
+    new PieSlice(label: 'Notes', value: 83, color: '#f59f00'),
+];
+
+/*
+ * -----------------------------------------------------------------------------
  * Rendering
  * -----------------------------------------------------------------------------
  *
@@ -130,6 +154,7 @@ $charts = [
     'Posts je Stunde'    => (new HorizontalChart())->renderChart(new Parameter(items: $postsPerHour)),
     'Posts je Wochentag' => (new HorizontalChart())->renderChart(new Parameter(items: $postsPerWeekday)),
     'Posts je Monat'     => (new HeatmapChart())->renderChart(new HeatmapParameter(rows: $heatmapRows)),
+    'Posts je Typ'       => (new PieChart())->renderChart(new PieParameter(slices: $categorySlices)),
 ];
 
 ?>

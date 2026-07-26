@@ -34,11 +34,12 @@ Benötigt PHP 8.3+.
 Die Ausrichtung im Namen bezieht sich auf den **Verlauf des Diagramms**, nicht auf
 die Ausrichtung der Balken:
 
-| Klasse            | Verlauf                                   | Balken   |
+| Klasse            | Verlauf                                   | Elemente |
 |-------------------|-------------------------------------------|----------|
-| `HorizontalChart` | Kategorien laufen horizontal (X-Achse)    | stehend  |
-| `VerticalChart`   | Kategorien laufen vertikal (untereinander)| liegend  |
-| `HeatmapChart`    | Raster Jahr × Monat                       | Zellen   |
+| `HorizontalChart` | Kategorien laufen horizontal (X-Achse)    | stehende Balken |
+| `VerticalChart`   | Kategorien laufen vertikal (untereinander)| liegende Balken |
+| `HeatmapChart`    | Generisches Raster (z. B. Jahr × Monat)   | Zellen   |
+| `PieChart`        | Anteile am Ganzen (Torte/Donut)           | Segmente |
 
 ## Verwendung
 
@@ -83,6 +84,25 @@ $rows = [
 ];
 
 echo (new HeatmapChart())->renderChart(new HeatmapParameter(rows: $rows));
+```
+
+Die Torte erwartet Segmente (`PieSlice`: Beschriftung, Wert, Farbe). Anders als bei
+den Balken kommt die Farbe pro Segment mit, da jede Kategorie eine eigene braucht.
+`PieParameter` rendert standardmäßig einen Donut mit Legende und Prozent-Labels;
+`innerRadiusRatio: 0` macht daraus eine Vollkreis-Torte:
+
+```php
+use Kniebes\IoCharts\Chart\PieChart;
+use Kniebes\IoCharts\Model\PieParameter;
+use Kniebes\IoCharts\Model\PieSlice;
+
+$slices = [
+    new PieSlice(label: 'Journal', value: 512, color: '#4c6ef5'),
+    new PieSlice(label: 'Photoblog', value: 208, color: '#12b886'),
+    new PieSlice(label: 'Notes', value: 83, color: '#f59f00'),
+];
+
+echo (new PieChart())->renderChart(new PieParameter(slices: $slices));
 ```
 
 Andere Raster (nicht Jahr × Monat) ergeben sich durch eigene `columnHeads` /
