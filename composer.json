@@ -1,0 +1,17 @@
+{
+    "name": "kniebes/io-charts",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Kniebes\\IoCharts\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Markus Kniebes",
+            "email": "m@kniebes.io"
+        }
+    ],
+    "require": {}
+}
