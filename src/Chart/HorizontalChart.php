@@ -56,7 +56,7 @@ class HorizontalChart extends AbstractChart
         $barWidth = $slotWidth * 0.62;
         $labelEvery = (int) ceil(count($items) / 18);
 
-        foreach (array_values($items) as $index => $item) {
+        foreach ($items as $index => $item) {
             $value = (int) $item[$valueKey];
             $slotStart = $paddingLeft + $index * $slotWidth;
             $barX = $slotStart + ($slotWidth - $barWidth) / 2;

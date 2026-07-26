@@ -1,0 +1,89 @@
+/*
+ * Referenz-Styling fuer io-charts.
+ *
+ * Die Diagramme rendern nur SVG-Struktur mit sprechenden Klassen, aber keine
+ * Farben. Farbe, Schriftgroesse und Achsen kommen komplett aus diesem CSS.
+ *
+ * Im Ursprungsprojekt stammen die Farb-Variablen (--ruler-color, --marker-color,
+ * --text-color, …) aus dem globalen Theme. Fuer dieses Beispiel sind sie hier
+ * lokal definiert, damit die Seite ohne weiteres Theme funktioniert.
+ */
+
+.statistics-chart {
+    --statistics-bar-color: #d0d0d0;
+    --ruler-color: #e4e4e4;
+    --marker-color: #8a8a8a;
+    --text-color: #333333;
+
+    margin: 2rem 0;
+}
+
+@media only screen and (prefers-color-scheme: dark) {
+    .statistics-chart {
+        --statistics-bar-color: #7a7a7a;
+        --ruler-color: #3a3a3a;
+        --marker-color: #9a9a9a;
+        --text-color: #e0e0e0;
+    }
+
+    /* Heatmap ist server-seitig als Graustufe (hell = wenige) gerendert. Auf dunklem
+       Hintergrund invertieren, damit viele Posts hell und leere Monate dunkel sind. */
+    .statistics-chart .statistics-heatmap-svg {
+        filter: invert(1);
+    }
+}
+
+.statistics-chart h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: .6rem;
+}
+
+.statistics-chart .statistics-chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.statistics-chart .bar {
+    fill: var(--statistics-bar-color);
+}
+
+.statistics-chart .grid-line {
+    stroke: var(--ruler-color);
+    stroke-width: 1;
+}
+
+.statistics-chart .axis-line {
+    stroke: var(--marker-color);
+    stroke-width: 1;
+}
+
+.statistics-chart .value-label {
+    fill: var(--text-color);
+    font-size: 9px;
+}
+
+.statistics-chart .cat-label {
+    fill: var(--text-color);
+    font-size: 11px;
+}
+
+.statistics-chart .tick-label {
+    fill: var(--marker-color);
+    font-size: 10px;
+}
+
+.statistics-chart-empty {
+    color: var(--marker-color);
+    font-style: italic;
+}
+
+/* Heatmap Jahr x Monat: Fuellfarbe (hellgrau..dunkelgrau) kommt inline aus dem Renderer. */
+.statistics-chart .heatmap-head,
+.statistics-chart .heatmap-year,
+.statistics-chart .heatmap-legend {
+    fill: var(--marker-color);
+    font-size: 10px;
+}

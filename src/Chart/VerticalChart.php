@@ -40,7 +40,7 @@ class VerticalChart extends AbstractChart
         $maxValue = max(1, max($values));
 
         $elements = [];
-        foreach (array_values($items) as $index => $item) {
+        foreach ($items as $index => $item) {
             $value = (int) $item[$valueKey];
             $rowTop = $paddingTop + $index * $rowHeight;
             $barY = $rowTop + ($rowHeight - $barHeight) / 2;

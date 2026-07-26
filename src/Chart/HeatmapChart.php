@@ -44,7 +44,7 @@ class HeatmapChart extends AbstractChart
             );
         }
 
-        foreach (array_values($heatmap['rows']) as $rowIndex => $row) {
+        foreach ($heatmap['rows'] as $rowIndex => $row) {
             $rowY = $gridTop + $rowIndex * $pitchY;
 
             $elements[] = sprintf(

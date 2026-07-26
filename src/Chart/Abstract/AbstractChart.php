@@ -34,6 +34,9 @@ abstract class AbstractChart
         return $parameter;
     }
 
+    /**
+     * @param list<string> $elements
+     */
     protected function wrap(array $elements, int $width, int $height, string $extraClass = ''): string
     {
         $class = 'statistics-chart-svg' . ($extraClass !== '' ? ' ' . $extraClass : '');
