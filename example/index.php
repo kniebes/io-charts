@@ -13,10 +13,12 @@
  * ihrer Verwendung ausfuehrlich erklaert.
  */
 
+use Kniebes\IoCharts\Chart\CloudChart;
 use Kniebes\IoCharts\Chart\HeatmapChart;
 use Kniebes\IoCharts\Chart\HorizontalChart;
 use Kniebes\IoCharts\Chart\PieChart;
 use Kniebes\IoCharts\Chart\VerticalChart;
+use Kniebes\IoCharts\Model\CloudParameter;
 use Kniebes\IoCharts\Model\HeatmapParameter;
 use Kniebes\IoCharts\Model\HeatmapRow;
 use Kniebes\IoCharts\Model\Parameter;
@@ -139,6 +141,52 @@ $categorySlices = [
 
 /*
  * -----------------------------------------------------------------------------
+ * Datenstruktur 4: Datenpunkte fuer CloudParameter (Schlagwortwolke)
+ * -----------------------------------------------------------------------------
+ *
+ * Wie bei den Balkendiagrammen eine flache Liste, hier mit einem optionalen Feld:
+ *
+ *   list<array{label: string, value: int, url?: string}>
+ *
+ * Pro Punkt:
+ *   - label: der Begriff. String.
+ *   - value: Haeufigkeit. Steuert Schriftgroesse und Deckkraft, nicht die Position.
+ *   - url:   optional. Punkte mit gefuellter URL werden zu Links, die uebrigen
+ *            bleiben reiner Text. Beides darf sich in einer Wolke mischen.
+ *
+ * Auch hier sind die Schluesselnamen ueber labelKey / valueKey / urlKey frei waehlbar.
+ *
+ * Anders als bei den Balken traegt die Reihenfolge keine Rangfolge, denn die steckt
+ * in der Schriftgroesse. Alphabetisch sortieren ist deshalb meist die bessere Wahl:
+ * so findet man einen bestimmten Begriff wieder.
+ *
+ * Wann eine Wolke statt Balken? Wenn die Verteilung einen langen Auslaufer hat, in
+ * dem sich hunderte Eintraege denselben kleinen Wert teilen. Als Balkendiagramm sind
+ * die dann alle gleich lang und stehen faktisch in alphabetischer Reihenfolge, was
+ * nichts mehr zeigt. Sinnvoll ist meist, den Auslaufer vorher abzuschneiden, also
+ * z. B. nur Begriffe ab zwei Nennungen zu uebergeben.
+ */
+
+$tagCloud = [
+    ['label' => 'analog', 'value' => 4, 'url' => 'https://example.com/tag/analog'],
+    ['label' => 'Bahn', 'value' => 2],
+    ['label' => 'Fotografie', 'value' => 23, 'url' => 'https://example.com/tag/fotografie'],
+    ['label' => 'Hamburg', 'value' => 3],
+    ['label' => 'Kaffee', 'value' => 7, 'url' => 'https://example.com/tag/kaffee'],
+    ['label' => 'Musik', 'value' => 14, 'url' => 'https://example.com/tag/musik'],
+    ['label' => 'Nordsee', 'value' => 2],
+    ['label' => 'PHP', 'value' => 11, 'url' => 'https://example.com/tag/php'],
+    ['label' => 'Radfahren', 'value' => 5],
+    ['label' => 'Ruhrgebiet', 'value' => 9, 'url' => 'https://example.com/tag/ruhrgebiet'],
+    ['label' => 'Schallplatten', 'value' => 3],
+    ['label' => 'Spaziergang', 'value' => 6],
+    ['label' => 'Tastaturen', 'value' => 2],
+    ['label' => 'Werkstatt', 'value' => 2],
+    ['label' => 'Zugvoegel', 'value' => 4],
+];
+
+/*
+ * -----------------------------------------------------------------------------
  * Rendering
  * -----------------------------------------------------------------------------
  *
@@ -146,6 +194,12 @@ $categorySlices = [
  * auf die Ausrichtung der Balken.
  *   - HorizontalChart: Kategorien laufen horizontal (X-Achse), Balken stehen.
  *   - VerticalChart:   Kategorien laufen vertikal (untereinander), Balken liegen.
+ *
+ * Alle Diagramme liefern SVG, mit einer Ausnahme: CloudChart gibt HTML aus, eine
+ * ul mit einem Eintrag je Begriff. In einem SVG muesste der Zeilenumbruch schon
+ * beim Rendern feststehen, die Textbreiten sind dort aber erst im Browser bekannt,
+ * und ein mitskalierendes SVG wuerde die Schrift auf schmalen Bildschirmen bis zur
+ * Unlesbarkeit schrumpfen.
  */
 
 $charts = [
@@ -155,6 +209,11 @@ $charts = [
     'Posts je Wochentag' => (new HorizontalChart())->renderChart(new Parameter(items: $postsPerWeekday)),
     'Posts je Monat'     => (new HeatmapChart())->renderChart(new HeatmapParameter(rows: $heatmapRows)),
     'Posts je Typ'       => (new PieChart())->renderChart(new PieParameter(slices: $categorySlices)),
+    'Tags'               => (new CloudChart())->renderChart(new CloudParameter(
+        items: $tagCloud,
+        openLinksInNewTab: true,
+        valueUnit: 'Posts',
+    )),
 ];
 
 ?>
@@ -171,10 +230,10 @@ $charts = [
 </head>
 <body>
     <h1>io-charts Beispiel</h1>
-    <?php foreach ($charts as $heading => $svg): ?>
+    <?php foreach ($charts as $heading => $chart): ?>
         <section class="statistics-chart">
             <h2><?= htmlspecialchars($heading, ENT_QUOTES) ?></h2>
-            <?= $svg ?>
+            <?= $chart ?>
         </section>
     <?php endforeach; ?>
 </body>

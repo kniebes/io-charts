@@ -1,8 +1,10 @@
 /*
  * Referenz-Styling fuer io-charts.
  *
- * Die Diagramme rendern nur SVG-Struktur mit sprechenden Klassen, aber keine
- * Farben. Farbe, Schriftgroesse und Achsen kommen komplett aus diesem CSS.
+ * Die Diagramme rendern nur Struktur mit sprechenden Klassen, aber keine Farben.
+ * Farbe, Schriftgroesse und Achsen kommen komplett aus diesem CSS. Das gilt auch
+ * fuer die Wolke, die als einzige HTML statt SVG liefert: ohne die Regeln weiter
+ * unten stuenden ihre Begriffe als gewoehnliche Liste untereinander.
  *
  * Im Ursprungsprojekt stammen die Farb-Variablen (--ruler-color, --marker-color,
  * --text-color, …) aus dem globalen Theme. Fuer dieses Beispiel sind sie hier
@@ -105,4 +107,44 @@
 .statistics-chart .pie-legend {
     fill: var(--text-color);
     font-size: 11px;
+}
+
+/*
+ * Wolke: als HTML gerendert, damit der Browser den Zeilenumbruch uebernimmt und die
+ * Schrift auf schmalen Bildschirmen nicht mitschrumpft. Schriftgroesse und Deckkraft
+ * kommen inline aus dem Renderer, die Farbe aus dem Theme. Dadurch stimmt die Wolke
+ * im hellen wie im dunklen Modus, ohne den Invert-Trick der Heatmap.
+ */
+.statistics-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem .6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.statistics-cloud > li {
+    display: flex;
+}
+
+.statistics-cloud .cloud-word {
+    color: var(--text-color);
+    line-height: 1.1;
+}
+
+.statistics-cloud a.cloud-word,
+.statistics-cloud a.cloud-word:hover {
+    text-decoration: none;
+}
+
+.statistics-cloud .cloud-word-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
